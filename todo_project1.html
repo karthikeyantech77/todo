@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 50px;
+            background-color: rgb(245, 8, 186);
+        }
+
+
+
+        .abtn {
+            background-color: green;
+        }
+
+      
+
+        .dbtn {
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Todo List</h1>
+    <input class="ip" id="input" />
+    <button class="abtn" onclick="add()">Add</button>
+    <ul id="listcontainer">
+        <li class="list">hello
+            <button class="dbtn" onclick="deleteItem(event)">Delete</button>
+        </li>
+    </ul>
+    <script>
+        var ul = document.getElementById('listcontainer')
+        var input = document.getElementById('input')
+
+        function add() {
+            var listitem = document.createElement('li')
+            listitem.innerHTML = input.value + "<button class='dbtn' onclick='deleteItem(event)'>delete</button>";
+            ul.append(listitem)
+        }
+        function deleteItem(event) {
+            event.target.parentElement.remove();
+        }
+    </script>
+</body>
+
+</html>
